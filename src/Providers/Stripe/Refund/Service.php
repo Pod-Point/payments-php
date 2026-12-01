@@ -20,7 +20,7 @@ class Service implements RefundServiceInterface
      *
      * @return Refund
      *
-     * @throws \Stripe\Error\Api
+     * @throws \Stripe\Exception\ApiErrorException
      */
     public function create(Token $token, int $amount, string $reason, array $metadata): Refund
     {

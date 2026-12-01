@@ -22,7 +22,7 @@ class ServiceTest extends TestCase
     /**
      * Creates an instance of the Stripe payment service.
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 
@@ -267,7 +267,7 @@ class ServiceTest extends TestCase
      *
      * @throws InvalidToken
      * @throws StripeException
-     * @throws \Stripe\Error\Api
+     * @throws \Stripe\Exception\ApiErrorException
      */
     public function testPaymentIntentCanBeCancelled()
     {

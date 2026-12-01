@@ -9,7 +9,7 @@ class TestCase extends \PHPUnit\Framework\TestCase
     /**
      * Loads environment variables.
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

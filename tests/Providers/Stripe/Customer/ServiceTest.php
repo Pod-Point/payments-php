@@ -19,7 +19,7 @@ class ServiceTest extends TestCase
     /**
      * Creates an instance of the Stripe payment service.
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 

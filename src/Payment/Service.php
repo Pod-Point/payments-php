@@ -10,7 +10,7 @@ use PodPoint\Payments\Providers\Stripe\Payment\AmountTooLarge;
 use PodPoint\Payments\Providers\Stripe\Payment\Exception;
 use PodPoint\Payments\Refund\Service as RefundService;
 use PodPoint\Payments\Token;
-use Stripe\Error\InvalidRequest;
+use Stripe\Exception\InvalidRequestException;
 
 interface Service
 {
@@ -47,7 +47,7 @@ interface Service
      *
      * @return Payment
      *
-     * @throws Exception|\Stripe\Error\Api
+     * @throws Exception|\Stripe\Exception\ApiErrorException
      */
     public function reserve(
         Token $token,
@@ -65,7 +65,7 @@ interface Service
      * @return Payment
      *
      * @throws AmountTooLarge
-     * @throws InvalidRequest
+     * @throws InvalidRequestException
      * @throws InvalidToken
      */
     public function capture(Token $token, int $amount): Payment;
