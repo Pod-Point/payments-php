@@ -13,6 +13,8 @@ To install this package, run the following command:
 composer require pod-point/payments-php
 ```
 
+From v1.1.0, the 1.x line uses stripe-php 7, which runs on PHP 8. Stripe errors are thrown as `Stripe\Exception\*` classes (for example `Stripe\Exception\CardException`) instead of `Stripe\Error\*`.
+
 
 ## Usage
 

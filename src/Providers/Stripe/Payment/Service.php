@@ -15,7 +15,7 @@ use PodPoint\Payments\Providers\Stripe\Token as StripeToken;
 use PodPoint\Payments\Refund\Service as RefundServiceInterface;
 use PodPoint\Payments\Token;
 use Stripe\Charge;
-use Stripe\Error\InvalidRequest;
+use Stripe\Exception\InvalidRequestException;
 use Stripe\PaymentIntent;
 use Stripe\Stripe;
 
@@ -47,7 +47,7 @@ class Service implements ServiceInterface
      * @return Payment
      *
      * @throws Exception
-     * @throws \Stripe\Error\Api
+     * @throws \Stripe\Exception\ApiErrorException
      */
     public function create(
         Token $token,
@@ -141,7 +141,7 @@ class Service implements ServiceInterface
      *
      * @return Payment
      *
-     * @throws Exception|\Stripe\Error\Api
+     * @throws Exception|\Stripe\Exception\ApiErrorException
      */
     public function reserve(
         Token $token,
@@ -171,7 +171,7 @@ class Service implements ServiceInterface
      * @return Payment
      *
      * @throws AmountTooLarge
-     * @throws InvalidRequest
+     * @throws InvalidRequestException
      * @throws InvalidToken
      */
     public function capture(Token $token, int $amount): Payment
@@ -185,7 +185,7 @@ class Service implements ServiceInterface
                 ]);
 
                 return new Payment($response->id, $response->amount, $response->currency, $response->created);
-            } catch (InvalidRequest $exception) {
+            } catch (InvalidRequestException $exception) {
                 if ($exception->getStripeCode() === 'amount_too_large') {
                     throw new AmountTooLarge($intent->amount_capturable);
                 }

@@ -21,7 +21,7 @@ class Service implements CustomerServiceInterface
      *
      * @return Customer
      *
-     * @throws \Stripe\Error\Api
+     * @throws \Stripe\Exception\ApiErrorException
      */
     public function create(Token $token, string $email, string $description): Customer
     {
@@ -55,7 +55,7 @@ class Service implements CustomerServiceInterface
      *
      * @return Customer
      *
-     * @throws \Stripe\Error\Api
+     * @throws \Stripe\Exception\ApiErrorException
      */
     public function find(string $customerUid): Customer
     {
@@ -73,7 +73,7 @@ class Service implements CustomerServiceInterface
      *
      * @return Card
      *
-     * @throws \Stripe\Error\Api
+     * @throws \Stripe\Exception\ApiErrorException
      */
     public function addCard(string $customerUid, string $cardUid): Card
     {
@@ -122,7 +122,7 @@ class Service implements CustomerServiceInterface
      *
      * @return void
      *
-     * @throws \Stripe\Error\Api
+     * @throws \Stripe\Exception\ApiErrorException
      */
     public function deleteCard(string $customerUid, string $cardUid): void
     {
@@ -136,7 +136,7 @@ class Service implements CustomerServiceInterface
      *
      * @return Card[]
      *
-     * @throws \Stripe\Error\Api
+     * @throws \Stripe\Exception\ApiErrorException
      */
     public function getCards(string $customerUid): array
     {

@@ -19,7 +19,7 @@ class Service implements ServiceInterface
      *
      * @return Card
      *
-     * @throws \Stripe\Error\Api
+     * @throws \Stripe\Exception\ApiErrorException
      */
     public function find(string $cardUid): Card
     {
@@ -43,7 +43,7 @@ class Service implements ServiceInterface
      * @return Card
      *
      * @throws CardException
-     * @throws \Stripe\Error\Api
+     * @throws \Stripe\Exception\ApiErrorException
      */
     public function create(Token $token = null): Card
     {
@@ -84,7 +84,7 @@ class Service implements ServiceInterface
      *
      * @return void
      *
-     * @throws \Stripe\Error\Api
+     * @throws \Stripe\Exception\ApiErrorException
      */
     public function delete(string $cardUid): void
     {
